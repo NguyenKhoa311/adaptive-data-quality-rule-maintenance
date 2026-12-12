@@ -1,0 +1,14 @@
+{
+  "version": "2.0",
+  "engine": "DuckDB 1.3.2",
+  "validation_month": "2025-01",
+  "evaluation_month": "2025-02",
+  "static_p99_source": "2024-11",
+  "refit_p99_source": "2025-01",
+  "rows_per_group": 1000,
+  "main_seed": 20261215,
+  "extra_seeds": [20261216, 20261217, 20261218, 20261219],
+  "r7_probe_miles": 50,
+  "gate": "FP < Static.FP AND FN <= Static.FN AND all applicable R2 boundary tests pass",
+  "scope": "Retrospective stress test. One modification per candidate. Never use February to accept or select a candidate."
+}

@@ -1,0 +1,5 @@
+﻿month,R1_pass,change,cbd_present,exact_match_november
+2024-11,True,reference,False,True
+2024-12,True,none,False,True
+2025-01,True,added cbd_congestion_fee,True,False
+2025-02,True,none,True,False

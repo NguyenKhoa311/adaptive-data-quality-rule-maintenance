@@ -1,0 +1,118 @@
+﻿candidate,at,code,expected_alert,candidate_alert,passed
+SIM01,2024-12-31 23:59:59,,True,True,True
+SIM01,2024-12-31 23:59:59,-1,True,True,True
+SIM01,2024-12-31 23:59:59,0,False,False,True
+SIM01,2024-12-31 23:59:59,1,False,False,True
+SIM01,2024-12-31 23:59:59,2,False,False,True
+SIM01,2024-12-31 23:59:59,3,False,False,True
+SIM01,2024-12-31 23:59:59,4,False,False,True
+SIM01,2024-12-31 23:59:59,5,False,False,True
+SIM01,2024-12-31 23:59:59,6,False,False,True
+SIM01,2024-12-31 23:59:59,7,True,True,True
+SIM01,2024-12-31 23:59:59,8,True,True,True
+SIM01,2024-12-31 23:59:59,9,True,True,True
+SIM01,2024-12-31 23:59:59,99,True,True,True
+SIM01,2025-01-01 00:00:00,,True,True,True
+SIM01,2025-01-01 00:00:00,-1,True,True,True
+SIM01,2025-01-01 00:00:00,0,False,False,True
+SIM01,2025-01-01 00:00:00,1,False,False,True
+SIM01,2025-01-01 00:00:00,2,False,False,True
+SIM01,2025-01-01 00:00:00,3,False,False,True
+SIM01,2025-01-01 00:00:00,4,False,False,True
+SIM01,2025-01-01 00:00:00,5,False,False,True
+SIM01,2025-01-01 00:00:00,6,False,False,True
+SIM01,2025-01-01 00:00:00,7,False,False,True
+SIM01,2025-01-01 00:00:00,8,True,True,True
+SIM01,2025-01-01 00:00:00,9,True,True,True
+SIM01,2025-01-01 00:00:00,99,True,True,True
+SIM01,,,True,True,True
+SIM01,,-1,True,True,True
+SIM01,,0,False,False,True
+SIM01,,1,False,False,True
+SIM01,,2,False,False,True
+SIM01,,3,False,False,True
+SIM01,,4,False,False,True
+SIM01,,5,False,False,True
+SIM01,,6,False,False,True
+SIM01,,7,True,True,True
+SIM01,,8,True,True,True
+SIM01,,9,True,True,True
+SIM01,,99,True,True,True
+R2retro,2024-12-31 23:59:59,,True,True,True
+R2retro,2024-12-31 23:59:59,-1,True,True,True
+R2retro,2024-12-31 23:59:59,0,False,False,True
+R2retro,2024-12-31 23:59:59,1,False,False,True
+R2retro,2024-12-31 23:59:59,2,False,False,True
+R2retro,2024-12-31 23:59:59,3,False,False,True
+R2retro,2024-12-31 23:59:59,4,False,False,True
+R2retro,2024-12-31 23:59:59,5,False,False,True
+R2retro,2024-12-31 23:59:59,6,False,False,True
+R2retro,2024-12-31 23:59:59,7,True,False,False
+R2retro,2024-12-31 23:59:59,8,True,True,True
+R2retro,2024-12-31 23:59:59,9,True,True,True
+R2retro,2024-12-31 23:59:59,99,True,True,True
+R2retro,2025-01-01 00:00:00,,True,True,True
+R2retro,2025-01-01 00:00:00,-1,True,True,True
+R2retro,2025-01-01 00:00:00,0,False,False,True
+R2retro,2025-01-01 00:00:00,1,False,False,True
+R2retro,2025-01-01 00:00:00,2,False,False,True
+R2retro,2025-01-01 00:00:00,3,False,False,True
+R2retro,2025-01-01 00:00:00,4,False,False,True
+R2retro,2025-01-01 00:00:00,5,False,False,True
+R2retro,2025-01-01 00:00:00,6,False,False,True
+R2retro,2025-01-01 00:00:00,7,False,False,True
+R2retro,2025-01-01 00:00:00,8,True,True,True
+R2retro,2025-01-01 00:00:00,9,True,True,True
+R2retro,2025-01-01 00:00:00,99,True,True,True
+R2retro,,,True,True,True
+R2retro,,-1,True,True,True
+R2retro,,0,False,False,True
+R2retro,,1,False,False,True
+R2retro,,2,False,False,True
+R2retro,,3,False,False,True
+R2retro,,4,False,False,True
+R2retro,,5,False,False,True
+R2retro,,6,False,False,True
+R2retro,,7,True,False,False
+R2retro,,8,True,True,True
+R2retro,,9,True,True,True
+R2retro,,99,True,True,True
+R2wide,2024-12-31 23:59:59,,True,True,True
+R2wide,2024-12-31 23:59:59,-1,True,True,True
+R2wide,2024-12-31 23:59:59,0,False,False,True
+R2wide,2024-12-31 23:59:59,1,False,False,True
+R2wide,2024-12-31 23:59:59,2,False,False,True
+R2wide,2024-12-31 23:59:59,3,False,False,True
+R2wide,2024-12-31 23:59:59,4,False,False,True
+R2wide,2024-12-31 23:59:59,5,False,False,True
+R2wide,2024-12-31 23:59:59,6,False,False,True
+R2wide,2024-12-31 23:59:59,7,True,True,True
+R2wide,2024-12-31 23:59:59,8,True,True,True
+R2wide,2024-12-31 23:59:59,9,True,True,True
+R2wide,2024-12-31 23:59:59,99,True,True,True
+R2wide,2025-01-01 00:00:00,,True,True,True
+R2wide,2025-01-01 00:00:00,-1,True,True,True
+R2wide,2025-01-01 00:00:00,0,False,False,True
+R2wide,2025-01-01 00:00:00,1,False,False,True
+R2wide,2025-01-01 00:00:00,2,False,False,True
+R2wide,2025-01-01 00:00:00,3,False,False,True
+R2wide,2025-01-01 00:00:00,4,False,False,True
+R2wide,2025-01-01 00:00:00,5,False,False,True
+R2wide,2025-01-01 00:00:00,6,False,False,True
+R2wide,2025-01-01 00:00:00,7,False,False,True
+R2wide,2025-01-01 00:00:00,8,True,False,False
+R2wide,2025-01-01 00:00:00,9,True,False,False
+R2wide,2025-01-01 00:00:00,99,True,True,True
+R2wide,,,True,True,True
+R2wide,,-1,True,True,True
+R2wide,,0,False,False,True
+R2wide,,1,False,False,True
+R2wide,,2,False,False,True
+R2wide,,3,False,False,True
+R2wide,,4,False,False,True
+R2wide,,5,False,False,True
+R2wide,,6,False,False,True
+R2wide,,7,True,True,True
+R2wide,,8,True,True,True
+R2wide,,9,True,True,True
+R2wide,,99,True,True,True

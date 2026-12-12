@@ -1,0 +1,2 @@
+PASS: 5 seeds x 3 methods, scenario counts and U exclusions
+PASS: validation baseline and 4 candidates, 117 R2 checks, 3 unsafe candidates rejected

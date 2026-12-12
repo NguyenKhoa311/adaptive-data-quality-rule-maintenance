@@ -1,0 +1,37 @@
+{
+  "accepted": true,
+  "boundary_checks": 39,
+  "before": {
+    "month": "2025-01",
+    "split": "validation",
+    "method": "Static",
+    "threshold_miles": 19.9,
+    "scenario": "ALL",
+    "n": 7000,
+    "TP": 3490,
+    "FP": 1490,
+    "FN": 510,
+    "TN": 1510,
+    "Precision": 0.7008032128514057,
+    "Recall": 0.8725,
+    "FPR": 0.49666666666666665,
+    "F1": 0.77728285077951
+  },
+  "after": {
+    "month": "2025-01",
+    "split": "validation",
+    "method": "Contract",
+    "threshold_miles": 19.9,
+    "scenario": "ALL",
+    "n": 7000,
+    "TP": 3490,
+    "FP": 490,
+    "FN": 510,
+    "TN": 2510,
+    "Precision": 0.8768844221105527,
+    "Recall": 0.8725,
+    "FPR": 0.16333333333333333,
+    "F1": 0.87468671679198
+  },
+  "revised_violation_sql": "payment_type IS NULL OR payment_type NOT IN (0,1,2,3,4,5,6) AND NOT (payment_type=7 AND coalesce(tpep_pickup_datetime >= TIMESTAMP '2025-01-01',false))"
+}

@@ -1,0 +1,2 @@
+Bài tập đề xuất thủ công có hỗ trợ của Codex trong phiên xây dựng thí nghiệm. Không phải bản ghi của một lần gọi API độc lập.
+Đầu vào: R2 cảnh báo payment_type NULL hoặc ngoài tập 0–6. SIM-01 cho phép thêm duy nhất 7 từ 01/01/2025 theo tpep_pickup_datetime trên bản sao mô phỏng. Mã 8 chờ duyệt. Đề xuất hành động, phạm vi, điều kiện và ca kiểm tra hồi quy. Không nới lỏng các luật khác.

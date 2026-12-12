@@ -1,0 +1,9 @@
+{
+  "origin": "Codex-assisted design, single proposal, no independent inference run",
+  "rule": "R2",
+  "action": "REVISE",
+  "scope": "SIM-01 only",
+  "reason": "The simulated contract adds exactly one code. Retain earlier restrictions outside its effective period.",
+  "exception": "payment_type=7 AND coalesce(tpep_pickup_datetime >= TIMESTAMP '2025-01-01',false)",
+  "checks": ["7 before and at boundary", "missing code or timestamp", "retain 0 through 6", "8 remains flagged for review", "reject 9 and 99"]
+}

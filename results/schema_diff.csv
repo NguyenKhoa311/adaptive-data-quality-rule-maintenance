@@ -1,0 +1,60 @@
+﻿before,after,column,old,new,status,evidence
+2024-11,2024-12,VendorID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,tpep_pickup_datetime,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,tpep_dropoff_datetime,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,passenger_count,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,trip_distance,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,RatecodeID,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,store_and_fwd_flag,VARCHAR / BYTE_ARRAY / UTF8 / OPTIONAL,VARCHAR / BYTE_ARRAY / UTF8 / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,PULocationID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,DOLocationID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,payment_type,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,fare_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,extra,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,mta_tax,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,tip_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,tolls_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,improvement_surcharge,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,total_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,congestion_surcharge,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-11,2024-12,Airport_fee,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,VendorID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,tpep_pickup_datetime,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,tpep_dropoff_datetime,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,passenger_count,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,trip_distance,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,RatecodeID,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,store_and_fwd_flag,VARCHAR / BYTE_ARRAY / UTF8 / OPTIONAL,VARCHAR / BYTE_ARRAY / UTF8 / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,PULocationID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,DOLocationID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,payment_type,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,fare_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,extra,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,mta_tax,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,tip_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,tolls_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,improvement_surcharge,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,total_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,congestion_surcharge,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,Airport_fee,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2024-12,2025-01,cbd_congestion_fee,,DOUBLE / DOUBLE / OPTIONAL,added,evidence/yellow.pdf p.1 + evidence/tlc.html
+2025-01,2025-02,VendorID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,tpep_pickup_datetime,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,tpep_dropoff_datetime,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,TIMESTAMP / INT64 / TIMESTAMP_MICROS / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,passenger_count,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,trip_distance,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,RatecodeID,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,store_and_fwd_flag,VARCHAR / BYTE_ARRAY / UTF8 / OPTIONAL,VARCHAR / BYTE_ARRAY / UTF8 / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,PULocationID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,DOLocationID,INTEGER / INT32 / OPTIONAL,INTEGER / INT32 / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,payment_type,BIGINT / INT64 / OPTIONAL,BIGINT / INT64 / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,fare_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,extra,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,mta_tax,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,tip_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,tolls_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,improvement_surcharge,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,total_amount,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,congestion_surcharge,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,Airport_fee,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata
+2025-01,2025-02,cbd_congestion_fee,DOUBLE / DOUBLE / OPTIONAL,DOUBLE / DOUBLE / OPTIONAL,unchanged,Parquet metadata

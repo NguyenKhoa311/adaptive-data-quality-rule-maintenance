@@ -1,0 +1,10 @@
+2024-12 Static OK {'TN': 1506, 'FP': 494, 'TP': 3005, 'FN': 995}
+2024-12 Refit OK {'TN': 1506, 'FP': 494, 'TP': 3005, 'FN': 995}
+2024-12 Contract OK {'TN': 1506, 'FP': 494, 'TP': 3005, 'FN': 995}
+2025-01 Static OK {'TN': 1510, 'FP': 1490, 'TP': 3490, 'FN': 510}
+2025-01 Refit OK {'TN': 1510, 'FP': 1490, 'TP': 3490, 'FN': 510}
+2025-01 Contract OK {'TN': 2510, 'FP': 490, 'TP': 3490, 'FN': 510}
+2025-02 Static OK {'TN': 1391, 'FP': 1609, 'TP': 3167, 'FN': 833}
+2025-02 Refit OK {'TN': 1341, 'FP': 1659, 'TP': 3170, 'FN': 830}
+2025-02 Contract OK {'TN': 2391, 'FP': 609, 'TP': 3167, 'FN': 833}
+PASS: 22000 unique cases, 3 methods, 9 confusion matrices, 78 column profiles.

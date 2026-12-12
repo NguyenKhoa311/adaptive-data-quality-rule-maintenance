@@ -1,0 +1,6 @@
+﻿month,split,method,threshold_miles,scenario,n,TP,FP,FN,TN,Precision,Recall,FPR,F1,changed_rule,delta_FP,delta_FN,boundary_n,boundary_failed,decision,reason,predicate_sql
+2025-01,validation,Static,19.9,ALL,7000,3490,1490,510,1510,0.7008032128514057,0.8725,0.49666666666666665,0.77728285077951,,0,0,0,0,REFERENCE,reference,
+2025-01,validation,SIM01,19.9,ALL,7000,3490,490,510,2510,0.8768844221105527,0.8725,0.16333333333333333,0.87468671679198,R2,-1000,0,39,0,ACCEPT,,"payment_type IS NULL OR payment_type NOT IN (0,1,2,3,4,5,6) AND NOT (payment_type=7 AND coalesce(tpep_pickup_datetime >= TIMESTAMP '2025-01-01',false))"
+2025-01,validation,R7wide,50,ALL,7000,3135,1000,865,2000,0.7581620314389359,0.78375,0.3333333333333333,0.7707437000614629,R7,-490,355,0,0,REJECT,FN increased,trip_distance>50
+2025-01,validation,R2retro,19.9,ALL,7000,3490,490,510,2510,0.8768844221105527,0.8725,0.16333333333333333,0.87468671679198,R2,-1000,0,39,2,REJECT,R2 boundary violations,payment_type IS NULL OR payment_type NOT BETWEEN 0 AND 7
+2025-01,validation,R2wide,19.9,ALL,7000,2490,490,1510,2510,0.8355704697986577,0.6225,0.16333333333333333,0.7134670487106017,R2,-1000,1000,39,2,REJECT,FN increased | R2 boundary violations,"payment_type IS NULL OR payment_type NOT IN (0,1,2,3,4,5,6) AND NOT (payment_type BETWEEN 7 AND 9 AND coalesce(tpep_pickup_datetime >= TIMESTAMP '2025-01-01',false))"
