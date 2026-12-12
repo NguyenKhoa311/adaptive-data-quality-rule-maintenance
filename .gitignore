@@ -2,3 +2,12 @@ data/raw/
 __pycache__/
 .venv/
 .DS_Store
+
+# Local exports, personal notes and duplicate project archives
+/ChatGPT-*.md
+/output/
+/*.zip
+/*.bundle
+.env
+.env.*
+!.env.example

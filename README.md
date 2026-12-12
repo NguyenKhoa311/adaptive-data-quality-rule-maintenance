@@ -2,13 +2,13 @@
 
 Phiên bản v3.0. Đợt chạy ngày 12/12/2026. Xem [bảng so sánh](results/baseline_results.csv), [từng nhóm](results/by_scenario.csv), [quy tắc và điều kiện SQL](results/dq_rules.csv) và [nhật ký kiểm tra](experiment_logs/checks.txt).
 
-## Giải nén và kiểm tra kết quả có sẵn
+## Lấy mã nguồn và kiểm tra kết quả
 
-Giải nén `NYC_Taxi_DQ_v3.zip` vào một thư mục mới. Mở Terminal tại thư mục chứa `README.md` và `verify.py`. Nếu dùng dòng lệnh trên macOS hoặc Linux, từ thư mục chứa ZIP có thể chạy hai lệnh sau để giải nén và vào đúng thư mục.
+Dùng **Code → Download ZIP** trên GitHub, giải nén và mở Terminal tại thư mục chứa `README.md` và `verify.py`. Nếu đã cài Git, bạn cũng có thể lấy mã nguồn bằng hai lệnh sau.
 
 ```sh
-unzip NYC_Taxi_DQ_v3.zip -d NYC_Taxi_DQ
-cd NYC_Taxi_DQ
+git clone https://github.com/NguyenKhoa311/adaptive-data-quality-rule-maintenance.git
+cd adaptive-data-quality-rule-maintenance
 ```
 
 Với Python 3.13, chạy ba lệnh sau để đối chiếu dữ liệu kiểm thử, nhật ký và các chỉ số đã lưu. Bước này dùng thư viện chuẩn Python, chạy ngoại tuyến và không cần Git, DuckDB hay khóa API.
