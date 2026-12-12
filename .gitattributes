@@ -1,0 +1,4 @@
+*.csv -text
+*.html -text
+*.pdf -text
+*.png -text
