@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "3.0",
   "engine": "DuckDB 1.3.2",
   "validation_month": "2025-01",
   "evaluation_month": "2025-02",

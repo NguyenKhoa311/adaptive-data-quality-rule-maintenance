@@ -73,7 +73,7 @@ def scenarios():
     rows=[]
     for method in methods:
         logs=read(f'experiment_logs/{test}_{method}.csv')
-        for sid in ['C','B1','B2','H1','H2','H3','H4','U']:
+        for sid in ['C','B1','B2','E1','E2','E3','E4','U']:
             group=[r for r in logs if r['scenario']==sid]
             assert len(group)==N and len(set(r['label'] for r in group))==1
             label=group[0]['label']

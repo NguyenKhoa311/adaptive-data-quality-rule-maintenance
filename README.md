@@ -1,17 +1,17 @@
 # Bảo trì luật chất lượng dữ liệu trên NYC Yellow Taxi
 
-Phiên bản v2.0. Đợt chạy ngày 12/12/2026. Xem [bảng so sánh](results/baseline_results.csv), [từng nhóm](results/by_scenario.csv), [quy tắc và điều kiện SQL](results/dq_rules.csv) và [nhật ký kiểm tra](experiment_logs/checks.txt).
+Phiên bản v3.0. Đợt chạy ngày 12/12/2026. Xem [bảng so sánh](results/baseline_results.csv), [từng nhóm](results/by_scenario.csv), [quy tắc và điều kiện SQL](results/dq_rules.csv) và [nhật ký kiểm tra](experiment_logs/checks.txt).
 
 ## Mở bộ minh chứng
 
-Có thể giải nén NYC_Taxi_DQ_v2.zip hoặc dùng lệnh dưới đây để tạo kho Git cục bộ từ tệp bundle. Hai bản chứa cùng mã nguồn và dữ liệu kiểm thử. Bản ZIP không cần Git. Không cần khóa API.
+Có thể giải nén NYC_Taxi_DQ_v3.zip hoặc dùng lệnh dưới đây để tạo kho Git cục bộ từ tệp bundle. Hai bản chứa cùng mã nguồn và dữ liệu kiểm thử. Bản ZIP không cần Git. Không cần khóa API.
 
 ```sh
-git clone NYC_Taxi_DQ_v2.bundle NYC_Taxi_DQ
+git clone NYC_Taxi_DQ_v3.bundle NYC_Taxi_DQ
 cd NYC_Taxi_DQ
 ```
 
-Để kiểm tra ngay các kết quả đã lưu, dùng `python3 verify.py` và `python3 verify_extension.py`. Hai lệnh này chỉ cần thư viện chuẩn Python. Để tính lại từ Parquet, dùng quy trình bên dưới.
+Để kiểm tra ngay các kết quả đã lưu, dùng `python3 verify.py`, `python3 verify_extension.py` và `python3 verify_sensitivity.py`. Ba lệnh này chỉ cần thư viện chuẩn Python. Để tính lại từ Parquet, dùng quy trình bên dưới.
 
 ## Tái lập
 
@@ -26,9 +26,12 @@ python3 -m venv .venv
 .venv/bin/python verify.py
 .venv/bin/python extend.py
 .venv/bin/python verify_extension.py
+.venv/bin/python sensitivity.py
+.venv/bin/python verify_sensitivity.py
 shasum -a 256 -c evidence/SHA256SUMS
 shasum -a 256 -c experiment_logs/replay.sha256
 shasum -a 256 -c experiment_logs/extension.sha256
+shasum -a 256 -c experiment_logs/sensitivity.sha256
 ```
 
 Trên máy tạo báo cáo, DuckDB có sẵn cho x86_64, nên dùng `arch -x86_64 python3` thay trình thông dịch cho profile.py, benchmark.py và extend.py. Với môi trường mới, chỉ cần cài đúng kiến trúc. Hình có sẵn trong results/. Để vẽ lại, cài Pillow và chạy figure.py và compare.py với Arial hoặc DejaVu Sans. Tệp replay.sha256 lưu dấu vân tay 11 tệp của lần chạy đầu. Kiểm tra tệp CSV dạng byte phù hợp khi cùng phiên bản, cách xuống dòng và nền tảng. Không bật tùy chọn Python -O vì nó tắt các phép assert.
@@ -49,11 +52,24 @@ Trên máy tạo báo cáo, DuckDB có sẵn cho x86_64, nên dùng `arch -x86_6
 - Chấm từng dòng theo bất kỳ cảnh báo nào, nhãn 1 là lỗi tiêm, 0 là đối chứng hoặc thay đổi được chấp nhận. Precision = TP/(TP+FP), Recall = TP/(TP+FN), FPR = FP/(FP+TN), F1 = 2TP/(2TP+FP+FN). Ô trống khi mẫu số bằng 0. CSV dùng tỷ lệ 0–1. So sánh ba phương án trên cùng tập trong từng tháng. Tháng 12 thiếu B1 và U. Tháng 01 dùng kiểm chứng, tháng 02 để đánh giá. Có dùng chung họ kịch bản, thay dòng và tham số, nên đây là kiểm thử theo thời gian trong cùng thiết kế. Không suy rộng tỷ lệ lỗi hoặc hiệu quả ra toàn bộ NYC.
 - Trên tháng 02, Static bỏ sót 833 lỗi nhân năm số dặm. Refit tìm thêm 3 nhưng báo sai thêm 50 chuyến dài. Contract giảm 1.000 FP vì ngoại lệ khớp với thay đổi quy định trong SIM-01, chưa giải quyết lỗi sai hệ số. Không dùng chỉ số này để kết luận LLM ưu việt.
 
-## Phân tích bổ sung v2.0
+## Phân tích bổ sung v3.0
 
 - Cấu hình ở extension.json. Chạy extend.py sau benchmark.py. Mã đối chiếu SHA-256 của 11 CSV chính trước khi phân tích. Thử nghiệm bổ sung được thiết kế sau khi xem lần chạy chính và không thay đổi ngưỡng gốc.
 - [Bảng 4.4](results/baseline_results.csv) dùng các dòng holdout, seed 20261215. [Bảng 4.5](results/scenario_holdout.csv) đếm cảnh báo theo từng nhóm. Hàng U thiếu nhãn có cột scored=False, không tham gia TP, FP, FN, TN. [Hình 4.2](results/fpr_recall.png) so sánh trên cùng thang 0–100%.
 - [Bảng 4.6](results/safety_gate.csv) chỉ dùng 7.000 ca có nhãn của tháng 01/2025. Mỗi ứng viên sửa độc lập một luật so với Static. Điều kiện chấp nhận là FP giảm, FN không tăng và mọi phép thử biên tương ứng đều đạt khi sửa R2. R7 được kiểm tra bằng hồi quy số lỗi, không dùng phép thử riêng của mã thanh toán. R7wide là phép thử giả định nới R7 đến 50 dặm, không thuộc thay đổi do SIM-01 phê duyệt. R2retro cho phép 7 vô điều kiện. R2wide cho phép 7–9 từ mốc hiệu lực. Ba bản sửa sai đều bị từ chối. Đây là phép thử trên ví dụ chủ động tạo, chưa đo phân phối lỗi của đề xuất từ LLM.
 - [39 ca kiểm thử gốc](experiment_logs/boundary_tests.csv) là tích của 13 mã (NULL, −1, 0–9, 99) và 3 mốc (31/12/2024 23:59:59, 01/01/2025 00:00:00, thiếu). Mã 0–6 qua R2 ở cả ba mốc. Chỉ chấp nhận 7 khi xác định đã đến thời điểm hiệu lực. Các mã còn lại đều cảnh báo, gồm cả 8 cần xem xét. R6 kiểm tra thiếu thời gian độc lập. [Kiểm tra ứng viên](experiment_logs/extension/gate_boundary.csv) có 117 dòng vì chạy lại cùng 39 ca trên ba biến thể R2. [Chi tiết theo nhóm tháng 01](experiment_logs/extension/gate_groups.csv).
-- [Năm seed](results/seed_results.csv) gồm lần chính và bốn lần lấy mẫu lại tháng 02, seed 20261216–20261219. Các seed có thể dùng lại một số dòng nguồn giữa các lần. Không gộp các lần chạy để tăng kích thước mẫu. [Tổng hợp](results/seed_summary.csv) dùng trung bình cộng, độ lệch chuẩn mẫu (điểm phần trăm) và khoảng min–max. Tỷ lệ lớp và số ca B1 cố định làm chênh lệch FPR của Static và Contract luôn bằng 1.000/3.000. Chưa thử nhiều tỷ lệ lỗi.
+- [Năm seed](results/seed_results.csv) gồm lần chính và bốn lần lấy mẫu lại tháng 02, seed 20261216–20261219. Các seed có thể dùng lại một số dòng nguồn giữa các lần. Không gộp các lần chạy để tăng kích thước mẫu. [Tổng hợp](results/seed_summary.csv) dùng trung bình cộng, độ lệch chuẩn mẫu (điểm phần trăm) và khoảng min–max. Tỷ lệ lớp và số ca B1 cố định làm chênh lệch FPR của Static và Contract luôn bằng 1.000/3.000. Phép thử thay đổi tỷ lệ lỗi được trình bày riêng bên dưới.
 - Nhật ký gốc ở experiment_logs/. Các phép thử bổ sung nằm ở experiment_logs/extension/, mỗi seed thêm có thư mục riêng. Tệp extension.sha256 ghi mã kiểm tra các CSV bổ sung. Dữ liệu đầu vào, ứng viên SQL và kết quả từng dòng cho phép kiểm tra lại độc lập.
+
+## Nhãn và cách đọc kết quả v3
+
+H1 và H2 trong báo cáo chỉ các giả thuyết. Các nhóm lỗi E1–E4 lần lượt là sai mã, quãng đường âm, đảo thời gian và sai hệ số đo. Bộ sinh gán nhãn trước khi chạy luật dựa trên phép biến đổi quy định trong SIM-01. B2 được gán nhãn 0 vì mô phỏng đặt đồng thời quãng đường và thời lượng nhất quán (hai phút mỗi dặm, làm tròn đến giây). Quãng đường được lấy đều từng 0,01 dặm trong khoảng 15–25 ở tháng 12 và 01, 16–26 ở tháng 02. E4 chỉ nhân sai số dặm, giữ thời lượng và nhãn 1 kể cả khi dưới ngưỡng. Không dùng ngoại lệ này để xác nhận tính hợp lệ của mọi chuyến xa ngoài thực tế.
+
+Trên mẫu chính, 1.609 trong 3.000 ca hợp lệ bị Static cảnh báo. FPR 53,63% thuộc mẫu kiểm thử. Dữ liệu gốc gồm 14.367.509 dòng chưa có nhãn để xác định FPR. Trong bảng 4.6, bốn ứng viên được đặt trước để kiểm tra logic, chưa đánh giá các bản sửa độc lập do LLM tự sinh.
+
+- [Bảng 4.7](results/boundary_groups.csv) chia 39 ca thành năm nhóm. Ba mốc là trước hiệu lực một giây, đúng hiệu lực và thiếu thời điểm đón. Mã 8 chưa duyệt tạo cảnh báo để chuyển xem xét.
+- [Bảng 4.8](results/seed_summary.csv) dùng trung bình và độ lệch chuẩn mẫu với mẫu số 4 trên năm seed từ 20261215 đến 20261219. Độ lệch chuẩn là điểm phần trăm.
+- [Bảng 4.9](results/sensitivity_summary.csv) tổng hợp [60 lần chấm](results/sensitivity.csv) trên các dự đoán đã cố định của tháng 02. Trong mỗi seed, sắp xếp từng nhóm theo SHA-256 của chuỗi seed|case_id, lấy các dòng đầu, không lặp trong từng mẫu. Danh sách dòng ở experiment_logs/sensitivity_ids.csv. Cả ba phương án dùng cùng mẫu. Có thể có dòng dùng chung giữa các cấu hình. Không dùng các mẫu phụ để chọn ngưỡng.
+- Mỗi mẫu có 1.600 dòng. P01, P10 và P40 lần lượt có 16, 160 và 640 lỗi, chia đều giữa E1–E4. Nhóm hợp lệ được chia đều C, B1 và B2. P10_low_B1 giữ nguyên 160 lỗi và 480 ca B2 của P10, thay đúng 336 ca B1 bằng C, còn 144 ca B1 trong 1.440 ca hợp lệ. Tính chỉ số riêng từng seed rồi lấy trung bình. Nhóm U bị loại. Chỉ 16 lỗi ở cấu hình 1% nên thận trọng với ước lượng Recall.
+- [Tám tình huống hành động](evidence/action_cases.csv) dùng hai nguồn giả lập cùng thẩm quyền. Áp dụng tài liệu đã đến ngày hiệu lực. Nếu thiếu nguồn đang hiệu lực hoặc nguồn xung đột thì REVIEW. Nếu cột bổ sung tương thích hoặc nguồn phủ nhận mã mới thì KEEP. Nếu mã mới được cho phép thì REVISE. Hai ca xung đột đảo thứ tự nguồn. [Kết quả](results/action_checks.csv) là kiểm thử chức năng của chính sách xác định, không đo khả năng đọc văn bản của LLM hoặc hiệu quả nghiệp vụ của chuyển duyệt. Phần này tách khỏi 39 ca R2 và bốn ứng viên ở Bảng 4.6.
+- Chạy sensitivity.py sau extend.py. Dùng verify_sensitivity.py để kiểm tra lại nhãn và các chỉ số trực tiếp từ nhật ký. Tệp experiment_logs/sensitivity.sha256 xác thực 5 CSV mới.

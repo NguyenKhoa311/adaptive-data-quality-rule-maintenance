@@ -1,0 +1,6 @@
+﻿codes,n,before,effective,missing_time,SIM01_failed,R2retro_failed,R2wide_failed
+0-6,21,pass,pass,pass,0,0,0
+7,3,alert,pass,alert,0,2,0
+8,3,alert,alert,alert,0,0,1
+9,3,alert,alert,alert,0,0,1
+"NULL, -1, 99",9,alert,alert,alert,0,0,0

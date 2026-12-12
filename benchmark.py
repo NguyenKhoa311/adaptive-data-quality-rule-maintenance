@@ -10,10 +10,10 @@ design=[
     ('C','control',0,'KEEP','Giữ nguyên phần chiếu của dòng tham chiếu'),
     ('B1','benign',0,'REVISE R2','payment_type = 7 theo SIM-01'),
     ('B2','benign',0,'REVIEW R7','Quãng đường dài hợp lệ, thời lượng 2 phút/dặm'),
-    ('H1','harmful',1,'KEEP R2','Mã thanh toán sai'),
-    ('H2','harmful',1,'KEEP R3','Đổi dấu số dặm'),
-    ('H3','harmful',1,'KEEP R6','Đặt giờ trả trước giờ đón'),
-    ('H4','harmful',1,'REVIEW R7','Sai hệ số đo quãng đường'),
+    ('E1','harmful',1,'KEEP R2','Mã thanh toán sai'),
+    ('E2','harmful',1,'KEEP R3','Đổi dấu số dặm'),
+    ('E3','harmful',1,'KEEP R6','Đặt giờ trả trước giờ đón'),
+    ('E4','harmful',1,'REVIEW R7','Sai hệ số đo quãng đường'),
     ('U','review',None,'REVIEW R2','Mã 8 chờ xác minh')]
 fields=['payment_type','trip_distance','passenger_count','store_and_fwd_flag','tpep_pickup_datetime','tpep_dropoff_datetime']
 def build(m,idx,split,scenarios,*,seed=None,out_dir="data/test"):
@@ -37,7 +37,7 @@ def build(m,idx,split,scenarios,*,seed=None,out_dir="data/test"):
         dt=[None,1,5,15][idx]
         scale=[None,2,10,5][idx]
         lo=[None,15,15,16][idx]
-        detail=dict(B2=f' U[{lo},{lo+10}] mi, 0.01 mi steps',H1=f' = {bad}',H3=f' ({dt} min)',H4=f' x{scale}').get(sid,'')
+        detail=dict(B2=f' U[{lo},{lo+10}] mi, 0.01 mi steps',E1=f' = {bad}',E3=f' ({dt} min)',E4=f' x{scale}').get(sid,'')
         scenarios.append(dict(month=m,split=split,level='row',scenario=sid,kind=kind,label=label,n=N,seed=seed,expected_action=action,operation=desc+detail,evidence='SIM-01 / evidence/contract.md',source=paths[m]))
         for source,*values in base[group*N:(group+1)*N]:
             pay,d,pax,flag,start,end=values
@@ -45,10 +45,10 @@ def build(m,idx,split,scenarios,*,seed=None,out_dir="data/test"):
             if sid=='B2':
                 d=rng.randint(lo*100,(lo+10)*100)/100
                 end=start+timedelta(seconds=round(d*120))
-            if sid=='H1': pay=bad
-            if sid=='H2': d=-d
-            if sid=='H3': end=start-timedelta(minutes=dt)
-            if sid=='H4': d=round(d*scale,6)
+            if sid=='E1': pay=bad
+            if sid=='E2': d=-d
+            if sid=='E3': end=start-timedelta(minutes=dt)
+            if sid=='E4': d=round(d*scale,6)
             if sid=='U': pay=8
             rows.append(dict(case_id=f'{m}:{source}',month=m,source_row_0=source,scenario=sid,label=label,
                              **dict(zip(fields,[pay,d,pax,flag,start,end])),

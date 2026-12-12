@@ -2,8 +2,8 @@
 2025-02,holdout,row,C,control,0,1000,20261219,KEEP,Giữ nguyên phần chiếu của dòng tham chiếu,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
 2025-02,holdout,row,B1,benign,0,1000,20261219,REVISE R2,payment_type = 7 theo SIM-01,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
 2025-02,holdout,row,B2,benign,0,1000,20261219,REVIEW R7,"Quãng đường dài hợp lệ, thời lượng 2 phút/dặm U[16,26] mi, 0.01 mi steps",SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
-2025-02,holdout,row,H1,harmful,1,1000,20261219,KEEP R2,Mã thanh toán sai = 99,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
-2025-02,holdout,row,H2,harmful,1,1000,20261219,KEEP R3,Đổi dấu số dặm,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
-2025-02,holdout,row,H3,harmful,1,1000,20261219,KEEP R6,Đặt giờ trả trước giờ đón (15 min),SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
-2025-02,holdout,row,H4,harmful,1,1000,20261219,REVIEW R7,Sai hệ số đo quãng đường x5,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
+2025-02,holdout,row,E1,harmful,1,1000,20261219,KEEP R2,Mã thanh toán sai = 99,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
+2025-02,holdout,row,E2,harmful,1,1000,20261219,KEEP R3,Đổi dấu số dặm,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
+2025-02,holdout,row,E3,harmful,1,1000,20261219,KEEP R6,Đặt giờ trả trước giờ đón (15 min),SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
+2025-02,holdout,row,E4,harmful,1,1000,20261219,REVIEW R7,Sai hệ số đo quãng đường x5,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet
 2025-02,holdout,row,U,review,,1000,20261219,REVIEW R2,Mã 8 chờ xác minh,SIM-01 / evidence/contract.md,data/raw/yellow_tripdata_2025-02.parquet

@@ -1,0 +1,9 @@
+﻿case_id,observation,as_of,source_a,effective_a,source_b,effective_b,expected,predicted,match
+A01,compatible_fee_column,2025-01-10,allow,2025-01-05,,,KEEP,KEEP,True
+A02,new_payment_code,2025-01-10,allow,2025-01-01,,,REVISE,REVISE,True
+A03,new_payment_code,2025-01-10,deny,2025-01-01,,,KEEP,KEEP,True
+A04,new_payment_code,2025-01-10,allow,2025-01-01,deny,2025-01-01,REVIEW,REVIEW,True
+A05,new_payment_code,2025-01-10,deny,2025-01-01,allow,2025-01-01,REVIEW,REVIEW,True
+A06,new_payment_code,2025-01-10,,,,,REVIEW,REVIEW,True
+A07,new_payment_code,2024-12-31,allow,2025-01-01,,,REVIEW,REVIEW,True
+A08,new_payment_code,2025-01-01,allow,2025-01-01,allow,2025-01-01,REVISE,REVISE,True
